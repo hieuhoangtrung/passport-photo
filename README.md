@@ -4,6 +4,8 @@ Free, open-source passport photo maker that runs in your browser. **Live: https:
 
 ![Passport Photo Maker start screen for a United States passport photo](docs/screenshot.jpg)
 
+**Demo video (43 s):** [watch on YouTube](https://youtu.be/szHeE2XVgzM) or [download the MP4](docs/demo.mp4). Demo photo by Tran Nhu Tuan on [Pexels](https://www.pexels.com/photo/portrait-of-a-young-brunette-wearing-a-white-shirt-19601394/).
+
 - **Private:** face detection and editing run on your device. The photo is never uploaded.
 - **Free:** no account, no watermark, no payment, no cookies. Visits are counted without cookies or personal data (Cloudflare Web Analytics).
 - **163 countries** and common sizes (35 × 45 mm, 2 × 2 in, 33 × 48 mm, 50 × 70 mm and more).
