@@ -1,4 +1,4 @@
-import { FaceLandmarker, FilesetResolver, ImageSegmenter } from '@mediapipe/tasks-vision';
+import type { FaceLandmarker, ImageSegmenter } from '@mediapipe/tasks-vision';
 import { findCrown, LM, type Face, type Mask } from './checks';
 
 // Models and WASM are served from this site (public/), so nothing leaves the browser.
@@ -7,6 +7,8 @@ let models: Promise<[FaceLandmarker, ImageSegmenter]> | undefined;
 
 function load() {
   return (models ??= (async () => {
+    // Loaded on the first photo, so the page itself starts faster.
+    const { FaceLandmarker, FilesetResolver, ImageSegmenter } = await import('@mediapipe/tasks-vision');
     const fileset = await FilesetResolver.forVisionTasks(`${base}mediapipe`);
     return Promise.all([
       FaceLandmarker.createFromOptions(fileset, {
