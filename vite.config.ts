@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { defineConfig, runnerImport, type Plugin } from 'vite';
 
@@ -24,7 +24,7 @@ function prerender(): Plugin {
       writeFileSync('dist/sitemap.xml', seo.sitemap(list.map((p) => p.path), origin));
       writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`);
       // Preview deployments must not compete with production in search results.
-      if (env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== 'main') writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n');
+      if (env.CF_PAGES_BRANCH && env.CF_PAGES_BRANCH !== 'main') appendFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n');
       console.log(`prerendered ${list.length} pages for ${origin}`);
     },
   };
